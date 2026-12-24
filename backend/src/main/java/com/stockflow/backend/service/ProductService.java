@@ -65,6 +65,14 @@ public class ProductService {
             .toList();
     }
 
+    public ProductResponseDTO getProductById(Long id) {
+
+        Product product = productRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException("Product not found"));
+
+        return toResponseDTO(product);
+    }
+
     private ProductResponseDTO toResponseDTO(Product product) {
 
         ProductResponseDTO response = new ProductResponseDTO();
@@ -79,4 +87,5 @@ public class ProductService {
 
         return response;
     }
+
 }
