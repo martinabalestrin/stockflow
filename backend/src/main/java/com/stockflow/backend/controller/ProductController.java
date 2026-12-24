@@ -1,5 +1,7 @@
 package com.stockflow.backend.controller;
 
+import com.stockflow.backend.dto.ProductRequestDTO;
+import com.stockflow.backend.dto.ProductResponseDTO;
 import com.stockflow.backend.entity.Product;
 import com.stockflow.backend.service.ProductService;
 import org.springframework.http.HttpStatus;
@@ -20,15 +22,15 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<Product> createProduct(@RequestBody Product product) {
-        Product createdProduct = productService.createProduct(product);
+    public ResponseEntity<ProductResponseDTO> createProduct(@RequestBody ProductRequestDTO request) {
+        ProductResponseDTO response = productService.createProduct(request);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdProduct);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping
-    public ResponseEntity<List<Product>> getAllProducts() {
-        List<Product> products = productService.getAllProducts();
+    public ResponseEntity<List<ProductResponseDTO>> getAllProducts() {
+        List<ProductResponseDTO> products = productService.getAllProducts();
 
         return ResponseEntity.ok(products);
     }

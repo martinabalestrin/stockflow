@@ -1,5 +1,7 @@
 package com.stockflow.backend.service;
 
+import com.stockflow.backend.dto.ProductRequestDTO;
+import com.stockflow.backend.dto.ProductResponseDTO;
 import com.stockflow.backend.entity.Product;
 import com.stockflow.backend.repository.ProductRepository;
 import org.springframework.stereotype.Service;
@@ -15,7 +17,16 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    public Product createProduct(Product product) {
+    public ProductResponseDTO createProduct(ProductRequestDTO request) {
+
+        Product product = new Product();
+
+        product.setName(request.getName());
+        product.setSku(request.getSku());
+        product.setDescription(request.getDescription());
+        product.setPrice(request.getPrice());
+        product.setQuantity(request.getQuantity());
+        product.setMinimumStock(request.getMinimumStock());
 
         if (product.getName() == null || product.getName().isBlank()) {
             throw new IllegalArgumentException("Product name is required.");
@@ -41,10 +52,31 @@ public class ProductService {
             throw new IllegalArgumentException("Minimum stock cannot be negative or null");
         }
 
-        return productRepository.save(product);
+        Product savedProduct = productRepository.save(product);
+
+        return toResponseDTO(savedProduct);
     }
 
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
+    public List<ProductResponseDTO> getAllProducts() {
+
+        return productRepository.findAll()
+            .stream()
+            .map(this::toResponseDTO)
+            .toList();
+    }
+
+    private ProductResponseDTO toResponseDTO(Product product) {
+
+        ProductResponseDTO response = new ProductResponseDTO();
+
+        response.setId(product.getId());
+        response.setName(product.getName());
+        response.setSku(product.getSku());
+        response.setDescription(product.getDescription());
+        response.setPrice(product.getPrice());
+        response.setQuantity(product.getQuantity());
+        response.setMinimumStock(product.getMinimumStock());
+
+        return response;
     }
 }
