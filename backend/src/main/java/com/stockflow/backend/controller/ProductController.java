@@ -42,4 +42,14 @@ public class ProductController {
 
         return ResponseEntity.ok(response);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductResponseDTO> updateProduct(
+            @PathVariable Long id,
+            @RequestBody ProductRequestDTO request) {
+
+        ProductResponseDTO response = productService.updateProduct(id, request);
+
+        return ResponseEntity.ok(response);
+    }
 }

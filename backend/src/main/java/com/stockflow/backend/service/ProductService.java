@@ -28,28 +28,10 @@ public class ProductService {
         product.setQuantity(request.getQuantity());
         product.setMinimumStock(request.getMinimumStock());
 
-        if (product.getName() == null || product.getName().isBlank()) {
-            throw new IllegalArgumentException("Product name is required.");
-        }
-
-        if (product.getSku() == null || product.getSku().isBlank()) {
-            throw new IllegalArgumentException("Product SKU is required.");
-        }
+        validateProduct(product);
 
         if (productRepository.existsBySku(product.getSku())) {
             throw new IllegalArgumentException("SKU already exists");
-        }
-
-        if (product.getPrice() == null || product.getPrice().signum() < 0) {
-            throw new IllegalArgumentException("Price cannot be negative or null");
-        }
-
-        if (product.getQuantity() == null || product.getQuantity() < 0) {
-            throw new IllegalArgumentException("Quantity cannot be negative or null");
-        }
-
-        if (product.getMinimumStock() == null || product.getMinimumStock() < 0) {
-            throw new IllegalArgumentException("Minimum stock cannot be negative or null");
         }
 
         Product savedProduct = productRepository.save(product);
@@ -73,6 +55,31 @@ public class ProductService {
         return toResponseDTO(product);
     }
 
+    public ProductResponseDTO updateProduct(Long id, ProductRequestDTO request) {
+
+        Product product = productRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException("Product not found"));
+
+        String existingSku = product.getSku();
+
+        product.setName(request.getName());
+        product.setSku(request.getSku());
+        product.setDescription(request.getDescription());
+        product.setPrice(request.getPrice());
+        product.setQuantity(request.getQuantity());
+        product.setMinimumStock(request.getMinimumStock());
+
+        validateProduct(product);
+
+        if (productRepository.existsBySku(product.getSku()) && !product.getSku().equals(existingSku)) {
+            throw new IllegalArgumentException("SKU already exists");
+        }
+
+        Product updatedProduct = productRepository.save(product);
+
+        return toResponseDTO(updatedProduct);
+    }
+
     private ProductResponseDTO toResponseDTO(Product product) {
 
         ProductResponseDTO response = new ProductResponseDTO();
@@ -88,4 +95,25 @@ public class ProductService {
         return response;
     }
 
+    private void validateProduct(Product product) {
+        if (product.getName() == null || product.getName().isBlank()) {
+            throw new IllegalArgumentException("Product name is required.");
+        }
+
+        if (product.getSku() == null || product.getSku().isBlank()) {
+            throw new IllegalArgumentException("Product SKU is required.");
+        }
+
+        if (product.getPrice() == null || product.getPrice().signum() < 0) {
+            throw new IllegalArgumentException("Price cannot be negative or null");
+        }
+
+        if (product.getQuantity() == null || product.getQuantity() < 0) {
+            throw new IllegalArgumentException("Quantity cannot be negative or null");
+        }
+
+        if (product.getMinimumStock() == null || product.getMinimumStock() < 0) {
+            throw new IllegalArgumentException("Minimum stock cannot be negative or null");
+        }
+    }
 }
