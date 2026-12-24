@@ -1,33 +1,45 @@
-HELP.md
-target/
+# Maven
+**/target/
 .mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+# Java
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
 
-### IntelliJ IDEA ###
-.idea
-*.iws
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDEs
+.idea/
 *.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
 .vscode/
+.settings/
+.project
+.classpath
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node.js
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+npm-debug.log*
+
+# Build tools
+.gradle/
+build/
+**/build/
+
+# Test reports
+surefire-reports/
