@@ -80,6 +80,14 @@ public class ProductService {
         return toResponseDTO(updatedProduct);
     }
 
+    public void deleteProduct(Long id) {
+
+        Product product = productRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException("Product not found"));
+
+        productRepository.delete(product);
+    }
+
     private ProductResponseDTO toResponseDTO(Product product) {
 
         ProductResponseDTO response = new ProductResponseDTO();
