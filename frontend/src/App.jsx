@@ -24,6 +24,7 @@ function App() {
   const [productMinimumStock, setProductMinimumStock] = useState('')
 
   const [editingProduct, setEditingProduct] = useState(null)
+  const [feedback, setFeedback] = useState(null)
 
   useEffect(() => {
     getProducts()
@@ -38,6 +39,7 @@ function App() {
   // Functions
   async function addProduct(event) {
     event.preventDefault()
+    setFeedback(null)
 
     const productData = {
       name: productName,
@@ -64,15 +66,25 @@ function App() {
         )
 
         setEditingProduct(null)
+
+        setFeedback({
+          type: 'success',
+          message: 'Product updated successfully!'
+        })
       }
 
       else {
-        const response = await createProduct(newProduct)
+        const response = await createProduct(productData)
 
         setProducts(currentProducts => [
           ...currentProducts, 
           response.data
         ])
+
+        setFeedback({
+          type: 'success',
+          message: 'Product created successfully!'
+        })
       }
 
       setProductName('')
@@ -83,20 +95,43 @@ function App() {
       setProductMinimumStock('')
     }
     catch (error) {
-      console.error('Error saving product: ', error.response?.data || error)
+      console.error(
+        'Error saving product: ', 
+        error.response?.data || error
+      )
+
+      setFeedback({
+        type: 'error',
+        message: 'Could not save product. Please try again.'
+      })
     }
   }
 
   async function deleteProduct(productId) {
+    setFeedback(null)
+
     try {
       await deleteProductRequest(productId)
       
       setProducts(currentProducts => 
         currentProducts.filter((product) => product.id != productId)
       )
+
+      setFeedback({
+        type: 'success',
+        message: 'Product deleted successfully!'
+      })
     }
     catch (error) {
-      console.error('Error deleting product: ', error.response?.data || error)
+      console.error(
+        'Error deleting product: ',
+         error.response?.data || error
+      )
+
+      setFeedback({
+        type: 'error',
+        message: 'Could not delete product. Please try again.'
+      })
     }
   }
 
@@ -131,8 +166,7 @@ function App() {
       />
 
       <main>
-        <h1>Welcome to StockFlow</h1>
-        <p>Inventory Management System</p>
+        <h1>Welcome to StockFlow!</h1>
 
         <ProductForm
           productName={productName}
@@ -151,6 +185,12 @@ function App() {
           editingProduct={editingProduct}
           onCancel={cancelEditing}
         />
+
+        {feedback && (
+          <div className={`feedback ${feedback.type}`}>
+            {feedback.message}
+          </div>
+        )}
 
         <ProductList
           products={products}
