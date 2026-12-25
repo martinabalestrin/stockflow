@@ -1,0 +1,15 @@
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+}
+
+main {
+  padding: 40px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #697c41;
+}

@@ -1,0 +1,33 @@
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background-color: #697c41;
+  color: white;
+}
+
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+nav li {
+  cursor: pointer;
+}
+
+nav > div {
+  display: flex;
+  flex-direction: column;
+}
+
+nav > div h2 {
+  margin: 0;
+}
+
+nav > div p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
