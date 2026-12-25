@@ -156,49 +156,92 @@ function App() {
     setProductQuantity('')
     setProductMinimumStock('')
   }
+
+  const totalProducts = products.length
+  const totalUnits = products.reduce(
+    (total, product) => total + product.quantity, 0
+  )
+
+  const lowStockProducts = products.filter(
+    product => product.quantity <= product.minimumStock
+  ).length
  
   // Interface
   return (
-    <>
-      <NavBar 
-        title="StockFlow" 
-        subtitle="Inventory Management" 
+    <div className="app-layout">
+      <NavBar
+        title="StockFlow"
+        subtitle="Inventory Management"
       />
 
-      <main>
-        <h1>Welcome to StockFlow!</h1>
-
-        <ProductForm
-          productName={productName}
-          setProductName={setProductName}
-          productSku={productSku}
-          setProductSku={setProductSku}
-          productDescription={productDescription}
-          setProductDescription={setProductDescription}
-          productPrice={productPrice}
-          setProductPrice={setProductPrice}
-          productQuantity={productQuantity}
-          setProductQuantity={setProductQuantity}
-          productMinimumStock={productMinimumStock}
-          setProductMinimumStock={setProductMinimumStock}
-          onAddProduct={addProduct}
-          editingProduct={editingProduct}
-          onCancel={cancelEditing}
-        />
-
-        {feedback && (
-          <div className={`feedback ${feedback.type}`}>
-            {feedback.message}
+      <main className="main-content">
+        <header className="page-header" id="dashboard">
+          <div>
+            <p className="eyebrow">INVENTORY OVERVIEW</p>
+            <h1>Dashboard</h1>
+            <p className="page-description">
+              Manage your products and keep track of your inventory.
+            </p>
           </div>
-        )}
+        </header>
 
-        <ProductList
-          products={products}
-          onDelete={deleteProduct}
-          onEdit={startEditing}
-        />
+        <section className="stats-grid">
+          <div className="stat-card">
+            <span className="stat-label">Total Products</span>
+            <strong>{totalProducts}</strong>
+            <span className="stat-description">Registered products</span>
+          </div>
+
+          <div className="stat-card">
+            <span className="stat-label">Total Units</span>
+            <strong>{totalUnits}</strong>
+            <span className="stat-description">Units in inventory</span>
+          </div>
+
+          <div className="stat-card">
+            <span className="stat-label">Low Stock</span>
+            <strong>{lowStockProducts}</strong>
+            <span className="stat-description">Products requiring attention</span>
+          </div>
+        </section>
+
+        <section className="workspace-grid">
+          <div className="form-panel">
+            <ProductForm
+              productName={productName}
+              setProductName={setProductName}
+              productSku={productSku}
+              setProductSku={setProductSku}
+              productDescription={productDescription}
+              setProductDescription={setProductDescription}
+              productPrice={productPrice}
+              setProductPrice={setProductPrice}
+              productQuantity={productQuantity}
+              setProductQuantity={setProductQuantity}
+              productMinimumStock={productMinimumStock}
+              setProductMinimumStock={setProductMinimumStock}
+              onAddProduct={addProduct}
+              editingProduct={editingProduct}
+              onCancel={cancelEditing}
+            />
+          </div>
+
+          <div className="products-panel" id="products">
+            {feedback && (
+              <div className={`feedback ${feedback.type}`}>
+                {feedback.message}
+              </div>
+            )}
+
+            <ProductList
+              products={products}
+              onDelete={deleteProduct}
+              onEdit={startEditing}
+            />
+          </div>
+        </section>
       </main>
-    </>
+    </div>
   )
 }
 

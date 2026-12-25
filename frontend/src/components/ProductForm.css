@@ -1,0 +1,95 @@
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-header {
+  margin-bottom: 5px;
+}
+
+.form-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #30372d;
+}
+
+.form-header p {
+  margin: 7px 0 0;
+  color: #92978c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.product-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #555d50;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.product-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #e1e4db;
+  border-radius: 7px;
+  background-color: #fcfcfa;
+  color: #30372d;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.product-form input:focus {
+  border-color: #697c41;
+  box-shadow: 0 0 0 3px rgba(105, 124, 65, 0.12);
+}
+
+.product-form input::placeholder {
+  color: #b2b6ac;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.button-primary,
+.button-secondary {
+  padding: 11px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.button-primary {
+  flex: 1;
+  border: none;
+  background-color: #697c41;
+  color: white;
+}
+
+.button-primary:hover {
+  background-color: #536433;
+}
+
+.button-secondary {
+  border: 1px solid #e1e4db;
+  background-color: white;
+  color: #62695b;
+}
+
+.button-secondary:hover {
+  background-color: #f5f5f0;
+}
