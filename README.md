@@ -6,6 +6,7 @@ A simple inventory management system for small businesses. Manage products and c
 
 - Java 25
 - Spring Boot (REST API, Spring Data JPA, Validation)
+- React (Vite)
 - PostgreSQL 17
 - Docker
 
@@ -14,6 +15,7 @@ A simple inventory management system for small businesses. Manage products and c
 ### Prerequisites
 
 - Java 25
+- Node.js
 - Docker
 
 ### Run
@@ -31,8 +33,17 @@ A simple inventory management system for small businesses. Manage products and c
    ./mvnw spring-boot:run
    ```
 
+3. Start the frontend:
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
 ## Project Structure
 
 - `backend/` – Spring Boot API
+- `frontend/` – React app
 - `docker-compose.yaml` – PostgreSQL database
 - `stockflow.md` – Technical specification (Portuguese)
