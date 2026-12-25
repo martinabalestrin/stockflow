@@ -20,6 +20,14 @@ A simple inventory management system for small businesses. Manage products and c
 
 ### Run
 
+Everything at once:
+
+```bash
+./start.sh
+```
+
+Or step by step:
+
 1. Start the database:
 
    ```bash
