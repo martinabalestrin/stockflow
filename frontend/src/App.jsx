@@ -45,7 +45,7 @@ function App() {
       name: productName,
       sku: productSku,
       description: productDescription,
-      price: productPrice,
+      price: Number(productPrice),
       quantity: Number(productQuantity),
       minimumStock: Number(productMinimumStock)
     }
@@ -114,7 +114,7 @@ function App() {
       await deleteProductRequest(productId)
       
       setProducts(currentProducts => 
-        currentProducts.filter((product) => product.id != productId)
+        currentProducts.filter((product) => product.id !== productId)
       )
 
       setFeedback({
