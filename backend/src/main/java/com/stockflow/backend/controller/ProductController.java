@@ -2,11 +2,9 @@ package com.stockflow.backend.controller;
 
 import com.stockflow.backend.dto.ProductRequestDTO;
 import com.stockflow.backend.dto.ProductResponseDTO;
-import com.stockflow.backend.entity.Product;
 import com.stockflow.backend.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

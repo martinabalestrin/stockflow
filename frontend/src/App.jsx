@@ -1,5 +1,6 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { getProducts } from './services/ProductService'
 
 import './App.css'
 import NavBar from './components/NavBar'
@@ -13,11 +14,17 @@ function App() {
   const [productName, setProductName] = useState('')
   const [productQuantity, setProductQuantity] = useState('')
 
-  const [products, setProducts] = useState([
-    { id: 1, name: 'Mechanical Keyboard', quantity: 15 },
-    { id: 2, name: 'Wireless Mouse', quantity: 8 },
-    { id: 3, name: 'Monitor', quantity: 4 }
-  ])
+  const [products, setProducts] = useState([])
+
+  useEffect(() => {
+    getProducts()
+      .then(response => {
+        setProducts(response.data)
+      })
+      .catch(error => {
+        console.error('Error fetching products:', error)
+      })
+  }, [])
 
   // Functions
   function addProduct(event) {
@@ -69,12 +76,12 @@ function App() {
           setProductQuantity={setProductQuantity}
           onAddProduct={addProduct}
         />
-      </main>
 
-      <ProductList
-        products={products}
-        onDelete={deleteProduct}
-      />
+        <ProductList
+          products={products}
+          onDelete={deleteProduct}
+        />
+      </main>
     </>
   )
 }
