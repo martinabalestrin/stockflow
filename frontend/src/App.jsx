@@ -15,9 +15,7 @@ import ProductForm from './components/ProductForm'
 function App() {
 
   // States
-  const [count, setCount] = useState(0)
   const [products, setProducts] = useState([])
-
   const [productName, setProductName] = useState('')
   const [productQuantity, setProductQuantity] = useState('')
   const [productSku, setProductSku] = useState('')
@@ -135,15 +133,6 @@ function App() {
       <main>
         <h1>Welcome to StockFlow</h1>
         <p>Inventory Management System</p>
-
-        <h2>Counter: {count}</h2>
-
-        <button onClick={() => setCount(count + 1)}>
-          Add
-        </button>
-        <button onClick={() => setCount(count > 0 ? count - 1 : 0)}>
-          Remove
-        </button>
 
         <ProductForm
           productName={productName}
