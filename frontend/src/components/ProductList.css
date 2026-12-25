@@ -1,0 +1,149 @@
+.product-list {
+  min-width: 0;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.list-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #30372d;
+}
+
+.list-header p {
+  margin: 7px 0 0;
+  font-size: 12px;
+  color: #92978c;
+}
+
+.product-count {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background-color: #f0f2e9;
+  color: #697c41;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.product-list table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.product-list th {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e9eae3;
+  color: #92978c;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.product-list td {
+  padding: 15px 10px;
+  border-bottom: 1px solid #f0f0eb;
+  color: #62695b;
+  font-size: 12px;
+}
+
+.product-list tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.product-list td strong {
+  display: block;
+  color: #30372d;
+  font-size: 12px;
+}
+
+.product-description {
+  display: block;
+  margin-top: 5px;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #a0a498;
+  font-size: 10px;
+}
+
+.stock-status {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.stock-status.normal {
+  background-color: #e8f0df;
+  color: #536c35;
+}
+
+.stock-status.low {
+  background-color: #fcebdc;
+  color: #a45c22;
+}
+
+.table-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.table-actions button {
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.edit-button {
+  border: 1px solid #dce3d2;
+  background-color: white;
+  color: #697c41;
+}
+
+.edit-button:hover {
+  background-color: #f0f2e9;
+}
+
+.delete-button {
+  border: 1px solid #f0d9d6;
+  background-color: white;
+  color: #b04b43;
+}
+
+.delete-button:hover {
+  background-color: #fce8e6;
+}
+
+.empty-state {
+  padding: 45px 15px;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 0 8px;
+  color: #555d50;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.empty-state span {
+  color: #92978c;
+  font-size: 12px;
+}
