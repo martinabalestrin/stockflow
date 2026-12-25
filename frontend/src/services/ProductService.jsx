@@ -6,3 +6,10 @@ export function getProducts() {
     return axios.get(API_URL)
 }
 
+export function createProduct(product) {
+    return axios.post(API_URL, product)
+}
+
+export function deleteProduct(id) {
+    return axios.delete(`${API_URL}/${id}`)
+}

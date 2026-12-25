@@ -1,9 +1,17 @@
 function ProductForm({
-    productName,
-    setProductName,
-    productQuantity,
-    setProductQuantity,
-    onAddProduct
+  productName,
+  setProductName,
+  productSku,
+  setProductSku,
+  productDescription,
+  setProductDescription,
+  productPrice,
+  setProductPrice,
+  productQuantity,
+  setProductQuantity,
+  productMinimumStock,
+  setProductMinimumStock,
+  onAddProduct
 }) {
     return (
         <form onSubmit={onAddProduct}>
@@ -17,10 +25,39 @@ function ProductForm({
           />
 
           <input
+            type='text'
+            placeholder='SKU'
+            value={productSku}
+            onChange={(event) => setProductSku(event.target.value)}
+          />
+
+          <input
+            type='text'
+            placeholder='Description'
+            value={productDescription}
+            onChange={(event) => setProductDescription(event.target.value)}
+          />
+
+          <input
+            type='number'
+            step={0.01}
+            placeholder='Price'
+            value={productPrice}
+            onChange={(event) => setProductPrice(event.target.value)}
+          />
+
+          <input
             type='number'
             placeholder='Quantity'
             value={productQuantity}
             onChange={(event) => setProductQuantity(event.target.value)}
+          />
+
+          <input
+            type='number'
+            placeholder='Minimum Stock'
+            value={productMinimumStock}
+            onChange={(event) => setProductMinimumStock(event.target.value)}
           />
 
           <button type='submit'>Add product</button>

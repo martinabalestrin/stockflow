@@ -1,6 +1,10 @@
 
 import { useState, useEffect } from 'react'
-import { getProducts } from './services/ProductService'
+import { 
+  getProducts, 
+  createProduct, 
+  deleteProduct as deleteProductRequest
+} from './services/ProductService'
 
 import './App.css'
 import NavBar from './components/NavBar'
@@ -11,10 +15,15 @@ function App() {
 
   // States
   const [count, setCount] = useState(0)
+  const [products, setProducts] = useState([])
+
   const [productName, setProductName] = useState('')
   const [productQuantity, setProductQuantity] = useState('')
-
-  const [products, setProducts] = useState([])
+  const [productSku, setProductSku] = useState('')
+  const [productDescription, setProductDescription] = useState('')
+  const [productPrice, setProductPrice] = useState('')
+  const [productMinimumStock, setProductMinimumStock] = useState('')
+  
 
   useEffect(() => {
     getProducts()
@@ -27,25 +36,49 @@ function App() {
   }, [])
 
   // Functions
-  function addProduct(event) {
+  async function addProduct(event) {
     event.preventDefault()
 
     const newProduct = {
-      id: Date.now(),
       name: productName,
-      quantity: Number(productQuantity)
+      sku: productSku,
+      description: productDescription,
+      price: productPrice,
+      quantity: Number(productQuantity),
+      minimumStock: Number(productMinimumStock)
     }
 
-    setProducts(currentProducts => [...currentProducts, newProduct])
+    try {
+      const response = await createProduct(newProduct)
 
-    setProductName('')
-    setProductQuantity('')
+      setProducts(currentProducts => [
+        ...currentProducts, 
+        response.data
+      ])
+
+      setProductName('')
+      setProductSku('')
+      setProductDescription('')
+      setProductPrice('')
+      setProductQuantity('')
+      setProductMinimumStock('')
+    }
+    catch (error) {
+      console.error('Error creating product: ', error)
+    }
   }
 
-  function deleteProduct(productId) {
-    setProducts(currentProducts => 
-      currentProducts.filter((product) => product.id != productId)
-    )
+  async function deleteProduct(productId) {
+    try {
+      await deleteProductRequest(productId)
+      
+      setProducts(currentProducts => 
+        currentProducts.filter((product) => product.id != productId)
+      )
+    }
+    catch (error) {
+      console.error('Error deleting product: ', error.response?.data || error)
+    }
   }
  
   // Interface
@@ -72,8 +105,16 @@ function App() {
         <ProductForm
           productName={productName}
           setProductName={setProductName}
+          productSku={productSku}
+          setProductSku={setProductSku}
+          productDescription={productDescription}
+          setProductDescription={setProductDescription}
+          productPrice={productPrice}
+          setProductPrice={setProductPrice}
           productQuantity={productQuantity}
           setProductQuantity={setProductQuantity}
+          productMinimumStock={productMinimumStock}
+          setProductMinimumStock={setProductMinimumStock}
           onAddProduct={addProduct}
         />
 
