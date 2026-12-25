@@ -13,3 +13,7 @@ export function createProduct(product) {
 export function deleteProduct(id) {
     return axios.delete(`${API_URL}/${id}`)
 }
+
+export function updateProduct(id, product) {
+    return axios.put(`${API_URL}/${id}`, product)
+}

@@ -3,7 +3,8 @@ import { useState, useEffect } from 'react'
 import { 
   getProducts, 
   createProduct, 
-  deleteProduct as deleteProductRequest
+  deleteProduct as deleteProductRequest,
+  updateProduct
 } from './services/ProductService'
 
 import './App.css'
@@ -23,6 +24,8 @@ function App() {
   const [productDescription, setProductDescription] = useState('')
   const [productPrice, setProductPrice] = useState('')
   const [productMinimumStock, setProductMinimumStock] = useState('')
+
+  const [editingProduct, setEditingProduct] = useState(null)
   
 
   useEffect(() => {
@@ -39,7 +42,7 @@ function App() {
   async function addProduct(event) {
     event.preventDefault()
 
-    const newProduct = {
+    const productData = {
       name: productName,
       sku: productSku,
       description: productDescription,
@@ -49,12 +52,31 @@ function App() {
     }
 
     try {
-      const response = await createProduct(newProduct)
+      if (editingProduct) {
+        const response = await updateProduct(
+          editingProduct.id,
+          productData
+        )
 
-      setProducts(currentProducts => [
-        ...currentProducts, 
-        response.data
-      ])
+        setProducts(currentProducts =>
+          currentProducts.map(product =>
+            product.id === editingProduct.id
+              ? response.data
+              : product
+          )
+        )
+
+        setEditingProduct(null)
+      }
+
+      else {
+        const response = await createProduct(newProduct)
+
+        setProducts(currentProducts => [
+          ...currentProducts, 
+          response.data
+        ])
+      }
 
       setProductName('')
       setProductSku('')
@@ -64,7 +86,7 @@ function App() {
       setProductMinimumStock('')
     }
     catch (error) {
-      console.error('Error creating product: ', error)
+      console.error('Error saving product: ', error.response?.data || error)
     }
   }
 
@@ -79,6 +101,17 @@ function App() {
     catch (error) {
       console.error('Error deleting product: ', error.response?.data || error)
     }
+  }
+
+  function startEditing(product) {
+    setEditingProduct(product)
+
+    setProductName(product.name)
+    setProductSku(product.sku)
+    setProductDescription(product.description || '')
+    setProductPrice(product.price)
+    setProductQuantity(product.quantity)
+    setProductMinimumStock(product.minimumStock)
   }
  
   // Interface
@@ -116,11 +149,13 @@ function App() {
           productMinimumStock={productMinimumStock}
           setProductMinimumStock={setProductMinimumStock}
           onAddProduct={addProduct}
+          editingProduct={editingProduct}
         />
 
         <ProductList
           products={products}
           onDelete={deleteProduct}
+          onEdit={startEditing}
         />
       </main>
     </>
