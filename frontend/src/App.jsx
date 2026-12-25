@@ -26,7 +26,6 @@ function App() {
   const [productMinimumStock, setProductMinimumStock] = useState('')
 
   const [editingProduct, setEditingProduct] = useState(null)
-  
 
   useEffect(() => {
     getProducts()
@@ -113,6 +112,17 @@ function App() {
     setProductQuantity(product.quantity)
     setProductMinimumStock(product.minimumStock)
   }
+
+  function cancelEditing() {
+    setEditingProduct(null)
+
+    setProductName('')
+    setProductSku('')
+    setProductDescription('')
+    setProductPrice('')
+    setProductQuantity('')
+    setProductMinimumStock('')
+  }
  
   // Interface
   return (
@@ -150,6 +160,7 @@ function App() {
           setProductMinimumStock={setProductMinimumStock}
           onAddProduct={addProduct}
           editingProduct={editingProduct}
+          onCancel={cancelEditing}
         />
 
         <ProductList

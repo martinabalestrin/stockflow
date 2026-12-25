@@ -12,7 +12,8 @@ function ProductForm({
   productMinimumStock,
   setProductMinimumStock,
   onAddProduct,
-  editingProduct
+  editingProduct,
+  onCancel
 }) {
     return (
         <form onSubmit={onAddProduct}>
@@ -61,9 +62,16 @@ function ProductForm({
             onChange={(event) => setProductMinimumStock(event.target.value)}
           />
 
+          {editingProduct && (
+            <button type='button' onClick={onCancel}>
+              Cancel
+            </button>
+          )}
+
           <button type='submit'>
             {editingProduct ? 'Save changes' : 'Add product'}
           </button>
+
         </form>
     )
 }
